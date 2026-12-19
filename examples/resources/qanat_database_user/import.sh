@@ -1,0 +1,1 @@
+terraform import qanat_database_user.reporting acme/orders/reporting
