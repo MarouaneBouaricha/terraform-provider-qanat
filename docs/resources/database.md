@@ -43,7 +43,7 @@ resource "qanat_database" "orders_yesterday" {
 ### Optional
 
 - `allowed_cidrs` (Set of String) Client networks allowed through the endpoint, as masked prefixes (`203.0.113.0/24`, `198.51.100.7/32`); empty = anywhere. Default: anywhere (a restore takes its source's). Leaving the attribute out keeps the current list (set `[]` to open it).
-- `backups` (Boolean) Continuous backup for point-in-time recovery.
+- `backups` (Boolean) Continuous backup for point-in-time recovery. Default: on, unless the project's plan has no backups. Leaving the attribute out keeps the current setting.
 - `deletion_protection` (Boolean) While true, Terraform refuses to delete the database (and so to replace it). Set it to false and apply before destroying.
 - `extensions` (Set of String) Extensions (`qanat_extensions`). Default: none (a restore takes its source's). One removed from the list is dropped, which fails while objects still use it; leaving the attribute out keeps the current list (set `[]` to drop them all).
 - `high_availability` (Boolean) A standby takes over automatically if the primary fails.
@@ -53,8 +53,8 @@ resource "qanat_database" "orders_yesterday" {
 - `read_replicas` (Number) Standbys for the read-only endpoint (0-3).
 - `region` (String) Region (`qanat_regions`), fixed at creation. Default: any; a restore runs where its source's backups are.
 - `restore` (Attributes) Create the database from another one's backups (point-in-time recovery). Only applied at creation. (see [below for nested schema](#nestedatt--restore))
-- `size` (String) Instance size (`qanat_sizes`). Default: the platform's default size (a restore takes its source's).
-- `storage_gb` (Number) Storage in GB (default 10; a restore takes its source's). It can grow, never shrink.
+- `size` (String) Instance size (`qanat_sizes`). Default: the plan's (a restore takes its source's).
+- `storage_gb` (Number) Storage in GB (default: the plan's; a restore takes its source's). It can grow, never shrink.
 - `tenant` (String) Tenant. Default: the provider's.
 - `timeouts` (Attributes) (see [below for nested schema](#nestedatt--timeouts))
 - `upgrade_without_backup` (Boolean) Allow raising `postgres_version` of a database without backups (there is nothing to fall back on).
@@ -65,7 +65,7 @@ resource "qanat_database" "orders_yesterday" {
 - `host` (String) Public TLS endpoint.
 - `id` (String) `<tenant>/<name>`, known once the database exists: give it to `qanat_connection` (`database`) so the connection is read after the database is created.
 - `memory_gb` (Number) Memory of the size in GB.
-- `phase` (String) Phase: Pending, Provisioning, Ready, Updating, Degraded, Failed, Missing, Deleting.
+- `phase` (String) Phase: Pending, Provisioning, Ready, Updating, Degraded, Failed, Missing, Deleting, Stopped.
 - `port` (Number) Port of the endpoint.
 - `read_host` (String) Read-only endpoint (once a standby is ready).
 - `read_port` (Number) Port of the read-only endpoint.
