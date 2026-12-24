@@ -28,7 +28,7 @@ data "qanat_connection" "orders" {
 
 ### Optional
 
-- `endpoint` (String) `primary` (default) or `read` (the read replicas).
+- `endpoint` (String) `primary` (default), `read` (the read replicas) or `direct` (the primary without the connection pooler, for migrations and LISTEN/NOTIFY).
 - `tenant` (String) Tenant. Default: the provider's.
 - `user` (String) A database user, or the `id` of a `qanat_database_user` (`<tenant>/<database>/<name>`, known once the user exists). Default: the owner.
 
